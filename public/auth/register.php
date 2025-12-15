@@ -18,19 +18,56 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!doctype html>
-<html>
-<head><meta charset="utf-8"><title>Register</title></head>
-<body>
-<h2>Register</h2>
-<?php if ($error): ?><p style="color:red"><?=htmlspecialchars($error)?></p><?php endif; ?>
-<?php if ($success): ?><p style="color:green"><?=htmlspecialchars($success)?></p><?php endif; ?>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Register - Room Reservation System</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Dark Theme -->
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/dark-theme.css">
+</head>
+<body class="bg-dark text-light d-flex align-items-center justify-content-center vh-100">
 
-<form method="post" action="">
-  <label>Name<br><input name="name" required></label><br><br>
-  <label>Email<br><input type="email" name="email" required></label><br><br>
-  <label>Password<br><input type="password" name="password" required></label><br><br>
-  <button type="submit">Register</button>
-</form>
-<p><a href="<?=htmlspecialchars(BASE_URL . '/auth/login.php')?>">Login</a></p>
+<div class="card shadow-lg p-4" style="max-width: 400px; width: 100%;">
+    <h2 class="text-center mb-4"><i class="fa-solid fa-user-plus me-2"></i>Register</h2>
+
+    <?php if ($error): ?>
+        <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+    <?php endif; ?>
+    <?php if ($success): ?>
+        <div class="alert alert-success"><?= htmlspecialchars($success) ?></div>
+    <?php endif; ?>
+
+    <form method="post" action="">
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input name="name" type="text" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-success w-100">
+            <i class="fa-solid fa-user-check me-2"></i>Register
+        </button>
+    </form>
+
+    <p class="mt-3 text-center">
+        Already have an account?
+        <a href="<?= htmlspecialchars(BASE_URL . '/auth/login.php') ?>" class="text-info">Login</a>
+    </p>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -47,6 +47,7 @@ $rooms = $stmt->fetchAll();
             <td><?= ($r['status'] === 'available') ? 'Yes' : 'No' ?></td>
             <td>
                 <a href="edit.php?id=<?= $r['id'] ?>" class="btn btn-sm btn-warning">Edit</a>
+                <a href="images/index.php?room_id=<?= $r['id'] ?>">Images</a>
                 <a href="delete.php?id=<?= $r['id'] ?>" class="btn btn-sm btn-danger"
                    onclick="return confirm('Delete this room?');">Delete</a>
             </td>

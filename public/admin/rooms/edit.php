@@ -22,18 +22,18 @@ if (!$room) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $cat = $_POST['category_id'];
-    $num = trim($_POST['room_number']);
-    $desc = trim($_POST['description']);
+    $cat   = $_POST['category_id'];
+    $code  = trim($_POST['code']);       // room number
+    $title = trim($_POST['title']);      // description
     $price = $_POST['price'];
-    $avail = isset($_POST['is_available']) ? 1 : 0;
+    $status = $_POST['status'];          // availability
 
     $stmt = $pdo->prepare("
         UPDATE rooms
-        SET category_id=?, room_number=?, description=?, price=?, is_available=?
+        SET category_id=?, code=?, title=?, price=?, status=?
         WHERE id=?
     ");
-    $stmt->execute([$cat, $num, $desc, $price, $avail, $id]);
+    $stmt->execute([$cat, $code, $title, $price, $status, $id]);
 
     header("Location: index.php");
     exit;
@@ -55,18 +55,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </select><br><br>
 
     <label>Room Number:</label><br>
-    <input type="text" name="room_number" value="<?= htmlspecialchars($room['room_number']) ?>" required><br><br>
+    <input type="text" name="code" value="<?= htmlspecialchars($room['code']) ?>" required><br><br>
 
     <label>Description:</label><br>
-    <textarea name="description"><?= htmlspecialchars($room['description']) ?></textarea><br><br>
+    <textarea name="title"><?= htmlspecialchars($room['title']) ?></textarea><br><br>
 
     <label>Price:</label><br>
     <input type="number" name="price" step="0.01" value="<?= $room['price'] ?>" required><br><br>
 
-    <label>
-        <input type="checkbox" name="is_available" <?= $room['is_available'] ? 'checked' : '' ?>>
-        Available
-    </label><br><br>
+    <label>Status:</label><br>
+    <select name="status" required>
+        <option value="available" <?= $room['status'] === 'available' ? 'selected' : '' ?>>Available</option>
+        <option value="booked" <?= $room['status'] === 'booked' ? 'selected' : '' ?>>Booked</option>
+        <option value="maintenance" <?= $room['status'] === 'maintenance' ? 'selected' : '' ?>>Maintenance</option>
+    </select><br><br>
 
     <button type="submit">Update Room</button>
 </form>

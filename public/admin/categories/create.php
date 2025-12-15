@@ -3,6 +3,8 @@ require_once '../../../lib/auth.php';
 require_admin();
 require_once '../../../lib/db.php';
 
+$pdo = db_connect();   // <-- you must add this line to initialize PDO
+
 $error = "";
 $success = "";
 

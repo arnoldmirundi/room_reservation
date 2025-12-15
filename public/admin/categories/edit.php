@@ -3,6 +3,8 @@ require_once '../../../lib/auth.php';
 require_admin();
 require_once '../../../lib/db.php';
 
+$pdo = db_connect();   // <-- initialize PDO here
+
 $id = $_GET['id'] ?? 0;
 
 // fetch category
